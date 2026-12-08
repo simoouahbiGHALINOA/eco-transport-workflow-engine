@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eco-transport-workflow-engine Chat</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#07111f;color:#e7eef8}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 12%,rgba(37,194,166,.16),transparent 26rem),#07111f}
+    main{max-width:760px;margin:auto;padding:32px 20px}.card{border:1px solid rgba(160,184,210,.14);border-radius:18px;background:#0b1828;box-shadow:0 24px 60px rgba(0,0,0,.22)}.inner{padding:20px}h1{margin:0 0 8px;font-size:28px}.architecture{color:#93a7bf;line-height:1.6}.messages{height:340px;overflow:auto;border-top:1px solid rgba(160,184,210,.1);border-bottom:1px solid rgba(160,184,210,.1);margin:18px 0;padding:14px 0}.message{max-width:82%;border-radius:12px;padding:10px 12px;margin:7px 0;font-size:14px}.assistant{background:#10243a}.user{margin-left:auto;background:#15382f}.row{display:grid;grid-template-columns:1fr auto;gap:8px}input{width:100%;border:1px solid rgba(160,184,210,.18);border-radius:10px;background:#091524;color:#eff6ff;padding:11px 12px}button{border:0;border-radius:10px;background:#25c2a6;color:#041012;font-weight:800;padding:11px 14px;cursor:pointer}.tag{display:inline-block;border:1px solid rgba(160,184,210,.14);border-radius:999px;padding:5px 9px;color:#9fb1c5;font-size:12px;margin-top:10px}
+  </style>
+</head>
+<body>
+<main><article class="card"><div class="inner">
+  <h1>eco-transport-workflow-engine</h1>
+  <div class="architecture">JavaScript workflow records, explicit validation, persistence, and browser execution</div>
+  <div class="tag">JavaScript architecture</div>
+  <div class="messages" id="messages"><div class="message assistant">Ask for an execution summary, project status, or next recommended action.</div></div>
+  <div class="row"><input id="prompt" placeholder="Ask about this repository"><button id="send">Send</button></div>
+</div></article></main>
+<script>
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+function send(){const input=document.querySelector("#prompt"),text=input.value.trim();if(!text)return;const messages=document.querySelector("#messages");messages.insertAdjacentHTML("beforeend",'<div class="message user">'+escapeHtml(text)+"</div>");
+let response="This repository uses JavaScript-specific domain validation and deterministic core behavior.";
+if(/status|health|summary/i.test(text))response="Status: ready. Architecture: JavaScript workflow records, explicit validation, persistence, and browser execution.";
+if(/test|run|build/i.test(text))response="Use this repository's README and CI workflow for the native JavaScript build and test commands.";
+messages.insertAdjacentHTML("beforeend",'<div class="message assistant">'+escapeHtml(response)+"</div>");input.value="";messages.scrollTop=messages.scrollHeight}
+document.querySelector("#send").onclick=send;document.querySelector("#prompt").addEventListener("keydown",event=>{if(event.key==="Enter")send()});
+</script>
+</body>
+</html>
