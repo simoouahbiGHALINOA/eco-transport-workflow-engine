@@ -1,0 +1,13 @@
+{
+  "name": "eco-transport-workflow-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/server.mjs",
+    "test": "node --test",
+    "build": "node -e \"import('./src/server.mjs').catch(e=>{throw e})\"",
+    "start": "node src/server.mjs"
+  },
+  "devDependencies": {}
+}
