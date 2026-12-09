@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shipment lifecycle and carrier handoff workflow engine documentation.">
+  <title>ECO Transport Workflow Engine</title>
+  <style>
+    :root { color-scheme: light; --ink: #172f36; --muted: #536b70; --accent: #087f72; --surface: #f3f8f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+    main { width: min(940px, calc(100% - 2rem)); margin: 3rem auto; }
+    header { padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: 1.25rem; background: #123b40; color: white; }
+    header p { max-width: 62ch; color: #d3e8e4; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; }
+    h2 { margin-top: 2rem; }
+    a { color: var(--accent); font-weight: 650; }
+    header a { color: #a7eee0; }
+    .flow { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.5rem 0; }
+    .flow span { padding: .5rem .75rem; border: 1px solid #bdd5cf; border-radius: 999px; background: white; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    article { padding: 1.2rem; border: 1px solid #d5e3df; border-radius: .9rem; background: white; }
+    article h3 { margin-top: 0; }
+    code { padding: .1rem .3rem; border-radius: .25rem; background: #e7f0ed; }
+    footer { margin: 2.5rem 0; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ECO Transport Workflow Engine</h1>
+      <p>Coordinate a shipment through route approval, carrier handoff, transit, and delivery with dependency gates, exception holds, and an auditable event history.</p>
+      <a href="architecture.md">Read the architecture guide →</a>
+    </header>
+
+    <section aria-labelledby="lifecycle-heading">
+      <h2 id="lifecycle-heading">Shipment lifecycle</h2>
+      <div class="flow" aria-label="planned, route approved, carrier handoff, in transit, delivered">
+        <span>Planned</span><span>Route approved</span><span>Carrier handoff</span><span>In transit</span><span>Delivered</span>
+      </div>
+      <p>A shipment cannot be handed off until its route is approved, all dependent shipments are delivered, and every exception is resolved.</p>
+    </section>
+
+    <section class="grid" aria-label="Project documentation">
+      <article>
+        <h3>HTTP API</h3>
+        <p>Create and inspect shipments, approve routes, record carrier events, and resolve exceptions.</p>
+        <a href="../README.md">API reference and local start instructions</a>
+      </article>
+      <article>
+        <h3>Operational gates</h3>
+        <p>Dependency and exception status is returned with shipment details so operators can see why a handoff is blocked.</p>
+        <a href="architecture.md#dependency-and-exception-gates">Gate behavior</a>
+      </article>
+      <article>
+        <h3>Run locally</h3>
+        <p>The Pages site contains documentation. Run the Node.js service to use the workflow API.</p>
+        <p><code>npm ci &amp;&amp; npm start</code></p>
+      </article>
+    </section>
+
+    <footer>Node.js 22+ · JSON API · Local atomic file persistence · Not a hosted shipment service</footer>
+  </main>
+</body>
+</html>
