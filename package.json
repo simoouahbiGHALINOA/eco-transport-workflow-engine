@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/server.mjs",
+    "lint": "eslint src test eslint.config.js",
+    "check": "node --check src/server.mjs && node --check src/workflow.mjs",
     "test": "node --test",
-    "build": "node -e \"import('./src/server.mjs').catch(e=>{throw e})\"",
+    "build": "npm run check",
     "start": "node src/server.mjs"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "eslint": "^10.16.0"
+  }
 }
