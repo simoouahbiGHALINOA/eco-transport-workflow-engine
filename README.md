@@ -1,107 +1,57 @@
-# ECO Transport Workflow Engine
+<div align="center">
 
-A dependency-free Node.js service for coordinating a shipment from planning through route approval, carrier handoff, transit, and delivery. It records an append-only audit trail and prevents handoff or lifecycle progression when prerequisite shipments or exception gates are unresolved.
+# eco-transport-workflow-engine
 
-## Requirements and start
+**ECO-SYS | Transport Workflow Engine**
 
-- Node.js 22 or newer
-- npm
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine/blob/main/LICENSE)
+[![Technology: Node.js](https://img.shields.io/badge/Technology-Node.js-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine)
 
-```powershell
-npm ci
-npm start
-```
+</div>
 
-The service listens on `http://127.0.0.1:4173`. Shipment records are stored atomically in `.data/transport-workflow-engine.json`; set `ECO_DATA_DIR` to use another directory. Set `PORT` to change the listening port.
+---
 
-## Shipment lifecycle
+## Overview
 
-```text
-planned → route_approved → carrier_handoff → in_transit → delivered
-```
+**eco-transport-workflow-engine** is the ECO-SYS project for workflow orchestration. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
 
-- A route must include the shipment's origin and destination in order.
-- Handoff requires an approved route, no open exceptions, and every declared dependency to be delivered.
-- Open exceptions hold route approval and forward lifecycle transitions until resolved.
-- Lifecycle changes, handoffs, and exception changes append actor- and time-stamped audit entries.
+## Project layout
 
-## HTTP API
-
-All request and response bodies use JSON. `GET /health` returns service status.
-
-| Method and path | Description |
-| --- | --- |
-| `GET /shipments` | List shipments and current dependency/exception gates |
-| `POST /shipments` | Create a planned shipment |
-| `GET /shipments/{id}` | Read shipment, route, carrier, exceptions, audit, and gates |
-| `POST /shipments/{id}/route-approval` | Approve a route |
-| `POST /shipments/{id}/handoff` | Record carrier acceptance |
-| `POST /shipments/{id}/events` | Record `in_transit` or `delivered` |
-| `POST /shipments/{id}/exceptions` | Raise an operational exception |
-| `POST /shipments/{id}/exceptions/{exceptionId}/resolve` | Resolve an open exception |
-
-Create a shipment:
-
-```json
-{
-  "id": "load-100",
-  "origin": "Rotterdam",
-  "destination": "Berlin",
-  "dependencies": [],
-  "createdBy": "planner-4"
-}
-```
-
-`dependencies` may reference existing shipments. A dependent shipment cannot be handed to its carrier until those shipments have reached `delivered`.
-
-Approve a route:
-
-```json
-{
-  "approvedBy": "dispatcher-2",
-  "waypoints": ["Rotterdam", "Utrecht", "Berlin"]
-}
-```
-
-Record a handoff, lifecycle event, or exception:
-
-```json
-{ "carrier": "NorthStar Freight", "reference": "NSF-8742", "actor": "dock-3" }
-```
-
-```json
-{ "event": "in_transit", "actor": "driver-7" }
-```
-
-```json
-{
-  "id": "weather-1",
-  "code": "WEATHER_DELAY",
-  "description": "Severe weather near the border",
-  "raisedBy": "control-room"
-}
-```
-
-Example request:
-
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"load-100\",\"origin\":\"Rotterdam\",\"destination\":\"Berlin\"}" http://127.0.0.1:4173/shipments
-```
-
-Workflow conflicts return HTTP `409` with a reason and, for blocked dependencies, the unsatisfied shipment IDs and statuses. Invalid input returns `400`; missing records return `404`.
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
 
 ## Development
 
+The primary implementation technology is **Node.js**.
+
 ```powershell
 npm ci
-npm run lint
-npm test
-npm run check
 npm run build
+npm test
 ```
 
-The test suite covers the complete shipment lifecycle, dependency gates, route validation, exception holds/resolution, audit records, persistence behavior through HTTP, and concurrent duplicate creation. See [Architecture](docs/architecture.md) for implementation boundaries and operational assumptions.
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-## Deployment
+## ECO-SYS integration
 
-The GitHub Pages site publishes the static documentation under `docs/`. It does not host the Node.js API. Run the service in a Node.js environment to process live shipment workflows.
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
+
+## License
+
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
+
+---
+
+<div align="center">
+
+[Repository](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine) | [README](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine/blob/main/LICENSE)
+
+</div>
