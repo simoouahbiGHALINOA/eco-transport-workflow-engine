@@ -77,3 +77,15 @@ for related projects and shared tooling.
 [Repository](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine) | [README](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine/blob/main/LICENSE)
 
 </div>
+
+<!-- ECO-SYS PROFILE START -->
+## 🚚 Transport Workflow Engine
+
+**About 📦:** JavaScript shipment workflow engine with route approval, carrier handoff, dependency 🔁 gates, exception holds, and an auditable lifecycle API. | ECO-SYS
+
+⚙️ **Website:** [https://simoouahbighalinoa.github.io/eco-transport-workflow-engine/](https://simoouahbighalinoa.github.io/eco-transport-workflow-engine/)
+
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🍓
+
+🐝 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+<!-- ECO-SYS PROFILE END -->
