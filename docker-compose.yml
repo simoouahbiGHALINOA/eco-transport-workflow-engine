@@ -1,0 +1,29 @@
+services:
+  app:
+    image: node:22-alpine
+    init: true
+    working_dir: /workspace
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/workspace
+      - node_modules:/workspace/node_modules
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        if [ -f package-lock.json ]; then npm ci; else npm install --no-package-lock; fi
+        if node -e 'const s=require("./package.json").scripts||{};process.exit(s.dev ? 0 : 1)'; then
+          npm run dev -- --host 0.0.0.0 --port 8080
+        elif node -e 'const s=require("./package.json").scripts||{};process.exit(s.start ? 0 : 1)'; then
+          npm start
+        else
+          echo "No dev or start script configured" >&2
+          exit 1
+        fi
+volumes:
+  node_modules:
