@@ -1,0 +1,28 @@
+name: Prisma schema validation
+
+on:
+  pull_request:
+    paths:
+      - "prisma/**"
+      - "PRISMA_DATABASE.md"
+      - ".github/workflows/prisma-schema.yml"
+  push:
+    branches: [main]
+    paths:
+      - "prisma/**"
+      - "PRISMA_DATABASE.md"
+      - ".github/workflows/prisma-schema.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate MongoDB Prisma schema
+        run: npx --yes prisma@5.22.0 validate --schema prisma/mongodb/schema.prisma
+        env:
+          DATABASE_URL: mongodb://127.0.0.1:27017/eco_transport_workflow_engine_ci
