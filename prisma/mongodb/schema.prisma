@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+// ECO-SYS repository-specific MongoDB schema for eco-transport-workflow-engine.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ECO-SYS repository-specific model for eco-transport-workflow-engine.
+model EcosysTransportWorkflowEngineWorkflowRun {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  ecosystemProjectId String
+  workflowKey         String
+  runKey              String
+  status              String
+  input               Json?
+  output              Json?
+  startedAt           DateTime
+  finishedAt          DateTime?
+  createdAt          DateTime @default(now())
+
+  @@index([ecosystemProjectId, workflowKey, startedAt])
+  @@map("eco_transport_workflow_engine_workflowruns")
+}
