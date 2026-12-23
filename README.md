@@ -1,91 +1,114 @@
-<!-- ECO-SYS LICENSE BRANDING START -->
+﻿# ECO-SYS | TRANSPORT WORKFLOW ENGINE
+
+### JavaScript shipment workflow 🚚 engine with 📦 route approval, carrier 🔁 handoff, dependency ⚙️ gates, exception holds, 🧰 and an 🍓 auditable lifecycle API. 🐝 | ECO-SYS
+
 <p align="center">
-  <a href="https://docs.github.com/en/site-policy"><img src="./public/assets/GIT.png"
-         alt="Git"
-         width="116"
-         height="61"
-         style="object-fit:contain; vertical-align:middle; margin:12px 30px;"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.0661619230.com"><img src="./public/assets/LOGOO.png"
-         alt="ECO-SYS"
-         width="116"
-         height="116"
-         style="object-fit:scale-down; vertical-align:middle; margin:0px 0px;"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://opensource.org/licenses/MIT"><img src="./public/assets/MIT.png"
-         alt="MIT License"
-         width="116"
-         height="61"
-         style="object-fit:contain; vertical-align:middle; margin:12px 30px;"></a>
+  <a href="https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine"><img src="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem/raw/main/public/assets/GIT.png" width="64" alt="GitHub"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://www.0661619230.com/"><img src="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem/raw/main/public/assets/LOGOO.png" width="64" alt="ECO-SYS"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Open%20Source-blue.svg" alt="License"></a>
 </p>
-<!-- ECO-SYS LICENSE BRANDING END -->
 
-<div align="center">
-
-# eco-transport-workflow-engine
-
-**ECO-SYS | Transport Workflow Engine**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine/blob/main/LICENSE)
-[![Technology: Node.js](https://img.shields.io/badge/Technology-Node.js-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine)
-
-</div>
+<p align="center">
+  <strong>TRANSPORT WORKFLOW ENGINE | ECO-SYS Engineering | Open Collaboration</strong>
+</p>
 
 ---
 
-## Overview
+## Project Overview
 
-**eco-transport-workflow-engine** is the ECO-SYS project for workflow orchestration. It is maintained as
-an independent repository, with its own source, project identity, and release
-history. This README describes this repository specifically; it does not
-replace its project or claim features that are not implemented here.
+**TRANSPORT WORKFLOW ENGINE** is a repository in the broader ECO-SYS ecosystem.
 
-## Project layout
+JavaScript shipment workflow 🚚 engine with 📦 route approval, carrier 🔁 handoff, dependency ⚙️ gates, exception holds, 🧰 and an 🍓 auditable lifecycle API. 🐝 | ECO-SYS
 
-- src/ - application or library source.
-- public/ - static assets, when used by this project.
-- .github/workflows/ - repository automation and CI.
-- LICENSE - the license terms applying to this repository.
+This repository is maintained as an independent, focused engineering project. It follows the ECO-SYS principles of modularity, interoperability, reliability, security, and responsible resource use.
+
+---
+
+## Ecosystem
+
+ECO-SYS is a collection of interconnected applications, infrastructure components, developer tools, and research projects. This repository contributes a focused capability to that environment.
+
+- **Repository:** [simoouahbiGHALINOA/eco-transport-workflow-engine](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine)
+- **Ecosystem:** [HYPERSCALE-ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+- **Official website:** [0661619230.com](https://www.0661619230.com/)
+
+---
+
+## Architecture Direction
+
+`mermaid
+flowchart LR
+  Source[Repository Source] --> Integration[Shared ECO-SYS Contracts]
+  Integration --> Services[Applications and Services]
+  Services --> Validation[Tests and Validation]
+  Validation --> Delivery[Documentation and Releases]
+`
+
+The repository should be developed and reviewed against explicit contracts and verifiable behavior. Where integrations exist, they should remain documented, observable, and independently testable.
+
+---
+
+## Repository Structure
+
+The current source tree is the authoritative description of implementation details. Common development areas may include source code, tests, documentation, configuration, scripts, and CI workflows.
+
+`	ext
+.
+â”œâ”€â”€ README.md
+â”œâ”€â”€ source and project configuration
+â”œâ”€â”€ tests or validation assets
+â”œâ”€â”€ scripts or automation
+â””â”€â”€ documentation and metadata
+`
+
+---
+
+## Getting Started
+
+1. Clone the repository:
+
+`ash
+git clone https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine.git
+cd eco-transport-workflow-engine
+`
+
+2. Review the project configuration and documentation for the required runtime and dependencies.
+3. Install dependencies using the package manager used by this repository.
+4. Run the repository's documented build, test, lint, or development commands.
+
+---
 
 ## Development
 
-The primary implementation technology is **Node.js**.
-
-```powershell
-npm ci
-npm run build
-npm test
-```
-
-Run the project-specific CI workflow before publishing changes. Add required
-credentials only through the host's secret manager; do not commit secrets.
-
-## ECO-SYS integration
-
-This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
-
-## License
-
-This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine/blob/main/LICENSE).
-See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
-for related projects and shared tooling.
+- Keep changes focused and compatible with the existing project structure.
+- Add or update tests for behavioral changes.
+- Do not commit secrets or environment-specific credentials.
+- Document public interfaces and operational requirements.
+- Preserve backward compatibility where practical.
 
 ---
 
-<div align="center">
+## Contributing
 
-[Repository](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine) | [README](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine/blob/main/LICENSE)
+Contributions are welcome when they improve correctness, usability, maintainability, documentation, security, or interoperability.
 
-</div>
+1. Create a focused branch.
+2. Implement and document the change.
+3. Run the relevant validation commands.
+4. Open a pull request with a clear technical summary.
 
-<!-- ECO-SYS PROFILE START -->
-## 🚚 Transport Workflow Engine
+Please distinguish implemented behavior from proposed or experimental work.
 
-**About 📦:** JavaScript shipment workflow engine with route approval, carrier handoff, dependency 🔁 gates, exception holds, and an auditable lifecycle API. | ECO-SYS
+---
 
-⚙️ **Website:** [https://simoouahbighalinoa.github.io/eco-transport-workflow-engine/](https://simoouahbighalinoa.github.io/eco-transport-workflow-engine/)
+## License
 
-**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🍓
+See [LICENSE](LICENSE) for the repository's license terms.
 
-🐝 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
-<!-- ECO-SYS PROFILE END -->
+---
+
+<p align="center">
+  <strong>ðŸŒ¿ ECO-SYS â€” Build Independently. Integrate Intelligently. Scale Responsibly.</strong>
+</p>
