@@ -24,14 +24,6 @@
 ### JavaScript shipment workflow 🚚 engine with 📦 route approval, carrier 🔁 handoff, dependency ⚙️ gates, exception holds, 🧰 and an 🍓 auditable lifecycle API. 🐝 | ECO-SYS
 
 <p align="center">
-  <a href="https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine"><img src="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem/raw/main/public/assets/GIT.png" width="64" alt="GitHub"></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://www.0661619230.com/"><img src="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem/raw/main/public/assets/LOGOO.png" width="64" alt="ECO-SYS"></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Open%20Source-blue.svg" alt="License"></a>
-</p>
-
-<p align="center">
   <strong>TRANSPORT WORKFLOW ENGINE | ECO-SYS Engineering | Open Collaboration</strong>
 </p>
 
@@ -59,13 +51,13 @@ ECO-SYS is a collection of interconnected applications, infrastructure component
 
 ## Architecture Direction
 
-`mermaid
+```mermaid
 flowchart LR
   Source[Repository Source] --> Integration[Shared ECO-SYS Contracts]
   Integration --> Services[Applications and Services]
   Services --> Validation[Tests and Validation]
   Validation --> Delivery[Documentation and Releases]
-`
+```
 
 The repository should be developed and reviewed against explicit contracts and verifiable behavior. Where integrations exist, they should remain documented, observable, and independently testable.
 
@@ -73,31 +65,20 @@ The repository should be developed and reviewed against explicit contracts and v
 
 ## Repository Structure
 
-The current source tree is the authoritative description of implementation details. Common development areas may include source code, tests, documentation, configuration, scripts, and CI workflows.
-
-`	ext
-.
-â”œâ”€â”€ README.md
-â”œâ”€â”€ source and project configuration
-â”œâ”€â”€ tests or validation assets
-â”œâ”€â”€ scripts or automation
-â””â”€â”€ documentation and metadata
-`
+Project-specific paths vary. The repository root and its project documentation are the authoritative guides to the current source, tests, configuration, scripts, and supporting assets.
 
 ---
 
 ## Getting Started
 
-1. Clone the repository:
+Clone the repository:
 
-`ash
+```bash
 git clone https://github.com/simoouahbiGHALINOA/eco-transport-workflow-engine.git
 cd eco-transport-workflow-engine
-`
+```
 
-2. Review the project configuration and documentation for the required runtime and dependencies.
-3. Install dependencies using the package manager used by this repository.
-4. Run the repository's documented build, test, lint, or development commands.
+Review the project configuration and documentation for the required runtime, dependencies, and validation commands.
 
 ---
 
@@ -131,5 +112,5 @@ See [LICENSE](LICENSE) for the repository's license terms.
 ---
 
 <p align="center">
-  <strong>ðŸŒ¿ ECO-SYS â€” Build Independently. Integrate Intelligently. Scale Responsibly.</strong>
+  <strong>🌿 ECO-SYS — Build Independently. Integrate Intelligently. Scale Responsibly.</strong>
 </p>
